@@ -8,7 +8,19 @@ const asyncCache: Record<string, PromisedValue> = {};
 const weakCache: Record<string, WeakMap<object, unknown>> = {};
 
 export function asyncMemo<T>(key: string, operation: () => Promise<T>): Promise<T> {
-    asyncCache[key] = asyncCache[key] ?? PromisedValue.from<unknown>(operation());
+    if (!asyncCache[key]) {
+        const promisedValue = PromisedValue.from<unknown>(operation());
+
+        asyncCache[key] = promisedValue;
+
+        promisedValue.onReject(() => {
+            if (asyncCache[key] !== promisedValue) {
+                return;
+            }
+
+            delete asyncCache[key];
+        });
+    }
 
     return asyncCache[key] as Promise<T>;
 }

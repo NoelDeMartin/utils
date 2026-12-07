@@ -42,6 +42,27 @@ describe('Cache helpers', () => {
         results.forEach((actualResult) => expect(actualResult).toEqual(result));
     });
 
+    it('does not cache async failures', async () => {
+        // Arrange
+        let calls = 0;
+        const key = 'failing-store';
+        const result = 42;
+        const operation = () => {
+            calls++;
+
+            return calls === 1 ? Promise.reject(new Error('Failed')) : Promise.resolve(result);
+        };
+
+        // Act
+        const failure = await asyncMemo(key, operation).catch((error) => error);
+        const actualResult = await asyncMemo(key, operation);
+
+        // Assert
+        expect(failure).toBeInstanceOf(Error);
+        expect(actualResult).toBe(result);
+        expect(calls).toBe(2);
+    });
+
     it('sets cached async results', async () => {
         // Arrange
         let calls = 0;
