@@ -28,7 +28,7 @@ export default class ListenersManager<Listener extends object> implements Listen
         arrayRemove(this.listeners, listener);
     }
 
-    public hasListeners(event?: ListenerEvents<Listener>): boolean {
+    public hasListeners<Event extends ListenerEvents<Listener>>(event?: Event): boolean {
         if (!event) {
             return this.listeners.length > 0;
         }
