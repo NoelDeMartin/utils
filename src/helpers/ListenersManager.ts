@@ -28,6 +28,14 @@ export default class ListenersManager<Listener extends object> implements Listen
         arrayRemove(this.listeners, listener);
     }
 
+    public hasListeners(event?: ListenerEvents<Listener>): boolean {
+        if (!event) {
+            return this.listeners.length > 0;
+        }
+
+        return this.listeners.some((listener) => typeof listener[event] === 'function');
+    }
+
     public async emit<Event extends ListenerEvents<Listener>>(
         event: Event,
         ...payload: ListenerPayload<Listener, Event>
