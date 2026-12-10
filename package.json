@@ -41,6 +41,7 @@
         "typescript": "~6.0.2",
         "vite": "catalog:",
         "vite-plus": "catalog:",
+        "vitest": "catalog:",
         "vue": "^3.5.0"
     },
     "peerDependencies": {
