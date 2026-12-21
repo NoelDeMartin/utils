@@ -42,3 +42,4 @@ export * from './time_constants';
 export * from './time_helpers';
 export * from './url_helpers';
 export * from './value_helpers';
+export * from './version_helpers';
