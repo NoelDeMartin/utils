@@ -37,6 +37,7 @@
         "@noeldemartin/vite-plus-config": "next",
         "@tsconfig/node26": "^26.0.1",
         "@types/node": "^26.6.3",
+        "fake-indexeddb": "catalog:",
         "publint": "^0.3.24",
         "typescript": "~6.0.2",
         "vite": "catalog:",

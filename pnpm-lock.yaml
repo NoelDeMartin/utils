@@ -189,6 +189,9 @@ settings:
 
 catalogs:
   default:
+    fake-indexeddb:
+      specifier: ^6.0.1
+      version: 6.2.9
     vite:
       specifier: npm:@voidzero-dev/vite-plus-core@8.4.2000
       version: 8.4.2000
@@ -219,7 +222,7 @@ importers:
         version: 0.4.0-next.2e40ae3fd460e91f231c8b77d0614f3dad972f6a
       '@noeldemartin/testing':
         specifier: next
-        version: 0.0.0-next.3f895143d775b6f219b2cdba62464fe073b2776a(vitest@5.1.2)(vue@3.5.46(typescript@6.0.3))
+        version: 0.0.0-next.df181b35fd5e1ddebddb3c7d3da308e455d15a33(vitest@5.1.2)(vue@3.5.46(typescript@6.0.3))
       '@noeldemartin/vite-plus-config':
         specifier: next
         version: 0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.10.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.3)(@vitest/ui@5.1.2)(esbuild@0.28.2)(publint@0.3.24)(typescript@6.0.3))
@@ -229,6 +232,9 @@ importers:
       '@types/node':
         specifier: ^26.6.3
         version: 26.6.3
+      fake-indexeddb:
+        specifier: 'catalog:'
+        version: 6.2.9
       publint:
         specifier: ^0.3.24
         version: 0.3.24
@@ -465,13 +471,13 @@ packages:
     resolution: {integrity: sha512-CrAoNE/cHbL/mQg3vRwjuSGtSuCIqgdrHs3kejBJH6eSW9F8CxiZBecmrUNP4+2bv4JG8Gcop5pzK3hKYPE3fA==}
     hasBin: true
 
-  '@noeldemartin/testing@0.0.0-next.3f895143d775b6f219b2cdba62464fe073b2776a':
-    resolution: {integrity: sha512-box4Q68jePlR3Ftv0edRwqIgh5wZA28g016JLwqFV4b+Hg7tLKz7CNzLHxPB/ZEY00WD3oMdoE7SuRUil5/gpA==}
+  '@noeldemartin/testing@0.0.0-next.df181b35fd5e1ddebddb3c7d3da308e455d15a33':
+    resolution: {integrity: sha512-iyPjeO1Rs7nscCLiDwGylGIWa0E3mjEf15psbelE+rxs1t+r47eJg3acl9/tOnrFRI3sgYoanzx72ASXWyW5iA==}
     peerDependencies:
       vitest: 5.1.2
 
-  '@noeldemartin/utils@0.8.0-next.097d7a1591f83bd2bfd77000cd9c68e6dec0d71f':
-    resolution: {integrity: sha512-XsMNrohljbIb4Z+w/SoLtNVT5Y0g9b643/Sk6jqxAzOaBovzSeZHXyAQyBwK5eEVr64fK8bvA6AJwOpMeFTUdg==}
+  '@noeldemartin/utils@0.8.0-next.44568bd0f26607a010e9bad13ef584a9d1b79363':
+    resolution: {integrity: sha512-sYcpaEK2KU6UpCl5mvi6MSrlJ1TF9yxwqV/YHyLFKSEgcBHUvN7K4/vqAQtegS62lRtQnYg0RLfit09q9yHidQ==}
     peerDependencies:
       vue: '>=3.5.0'
     peerDependenciesMeta:
@@ -1099,6 +1105,10 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
+  fake-indexeddb@6.2.9:
+    resolution: {integrity: sha512-riYRHgdGy2MzV5yqahreP5RmPUFNSQqQvJo1NfJri+p3OjBE9x1wF4xx1Ibvr47AZEjHOsBUVSLl5ihaGkmEWg==}
+    engines: {node: '>=18'}
+
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
     engines: {node: '>=12.0.0'}
@@ -1598,15 +1608,15 @@ snapshots:
 
   '@noeldemartin/scripts@0.4.0-next.2e40ae3fd460e91f231c8b77d0614f3dad972f6a': {}
 
-  '@noeldemartin/testing@0.0.0-next.3f895143d775b6f219b2cdba62464fe073b2776a(vitest@5.1.2)(vue@3.5.46(typescript@6.0.3))':
+  '@noeldemartin/testing@0.0.0-next.df181b35fd5e1ddebddb3c7d3da308e455d15a33(vitest@5.1.2)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@noeldemartin/faker': 7.6.0
-      '@noeldemartin/utils': 0.8.0-next.097d7a1591f83bd2bfd77000cd9c68e6dec0d71f(vue@3.5.46(typescript@6.0.3))
+      '@noeldemartin/utils': 0.8.0-next.44568bd0f26607a010e9bad13ef584a9d1b79363(vue@3.5.46(typescript@6.0.3))
       vitest: 5.1.2(@types/node@26.6.3)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.2000(@arethetypeswrong/core@0.18.5)(@types/node@26.6.3)(esbuild@0.28.2)(publint@0.3.24)(typescript@6.0.3))
     transitivePeerDependencies:
       - vue
 
-  '@noeldemartin/utils@0.8.0-next.097d7a1591f83bd2bfd77000cd9c68e6dec0d71f(vue@3.5.46(typescript@6.0.3))':
+  '@noeldemartin/utils@0.8.0-next.44568bd0f26607a010e9bad13ef584a9d1b79363(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       idb: 8.0.3
     optionalDependencies:
@@ -2054,6 +2064,8 @@ snapshots:
       '@types/estree': 1.0.8
 
   expect-type@1.4.0: {}
+
+  fake-indexeddb@6.2.9: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:

@@ -50,6 +50,22 @@ export default class IndexedDBMap<TItem> {
         await db.delete(ITEMS_COLLECTION, key);
     }
 
+    public async keys(): Promise<string[]> {
+        const db = await this.getConnection();
+
+        return db.getAllKeys(ITEMS_COLLECTION);
+    }
+
+    public async entries(): Promise<[key: string, value: TItem][]> {
+        const db = await this.getConnection();
+        const transaction = db.transaction(ITEMS_COLLECTION, 'readonly');
+        const [keys, values] = await Promise.all([transaction.store.getAllKeys(), transaction.store.getAll()]);
+
+        await transaction.done;
+
+        return keys.map((key, index) => [key, values[index] as TItem]);
+    }
+
     public async clear(): Promise<void> {
         const db = await this.getConnection();
 
