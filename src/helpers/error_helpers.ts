@@ -1,8 +1,20 @@
-import type { Constructor } from '@noeldemartin/utils/types';
+import type { Closure, ClosureArgs, Constructor } from '@noeldemartin/utils/types';
 
 import type JSError from './JSError';
+import { isPromiseLike } from './object_helpers';
 import { evaluate } from './value_helpers';
 import type { EvaluatesTo } from './value_helpers';
+
+export type SilencedResult<Result, Default> = [Result] extends [never]
+    ? Default
+    : Result extends PromiseLike<infer Value>
+      ? Promise<Value | Default>
+      : Result | Default;
+
+export interface SilencedOptions<Default = null> {
+    default?: Default;
+    ignore?: Constructor<Error> | Constructor<Error>[];
+}
 
 /* oxlint-disable typescript/no-explicit-any */
 export function assert(assertion: EvaluatesTo<boolean>, message?: string): void;
@@ -46,3 +58,46 @@ export function fail(messageOrClass: string | Constructor<Error> = 'Something we
     throw new errorClass(...(typeof messageOrClass === 'string' ? [messageOrClass] : params));
 }
 /* oxlint-enable typescript/no-explicit-any */
+
+export function silenced<Result, Default>(
+    promise: Promise<Result>,
+    options: SilencedOptions<Default> & { default: Default },
+): Promise<Result | Default>;
+export function silenced<Result>(promise: Promise<Result>, options?: SilencedOptions): Promise<Result | null>;
+export function silenced<Args extends ClosureArgs, Result, Default>(
+    operation: Closure<Args, Result>,
+    options: SilencedOptions<Default> & { default: Default },
+): Closure<Args, SilencedResult<Result, Default>>;
+export function silenced<Args extends ClosureArgs, Result>(
+    operation: Closure<Args, Result>,
+    options?: SilencedOptions,
+): Closure<Args, SilencedResult<Result, null>>;
+export function silenced<Args extends ClosureArgs, Result, Default>(
+    operationOrPromise: Closure<Args, Result> | Promise<Result>,
+    options: SilencedOptions<Default | null> = {},
+):
+    | Closure<Args, Result | Promise<Awaited<Result> | Default | null> | Default | null>
+    | Promise<Result | Default | null> {
+    const errorClasses = options.ignore && (Array.isArray(options.ignore) ? options.ignore : [options.ignore]);
+    const silence = (error: unknown): Default | null => {
+        if (errorClasses && !errorClasses.some((errorClass) => error instanceof errorClass)) {
+            throw error;
+        }
+
+        return 'default' in options ? (options.default as Default) : null;
+    };
+
+    if (typeof operationOrPromise !== 'function') {
+        return operationOrPromise.catch(silence);
+    }
+
+    return (...args: Args) => {
+        try {
+            const result = operationOrPromise(...args);
+
+            return isPromiseLike(result) ? Promise.resolve(result).catch(silence) : result;
+        } catch (error) {
+            return silence(error);
+        }
+    };
+}

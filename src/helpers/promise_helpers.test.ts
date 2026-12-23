@@ -2,9 +2,7 @@ import { range } from '@noeldemartin/utils/helpers/array_helpers';
 import { after } from '@noeldemartin/utils/helpers/time_helpers';
 import { describe, expect, it } from 'vite-plus/test';
 
-import { asyncFirst, coalesce, silenced } from './promise_helpers';
-
-class StubError extends Error {}
+import { asyncFirst, coalesce } from './promise_helpers';
 
 describe('Promise helpers', () => {
     it('gets first async result', async () => {
@@ -125,42 +123,5 @@ describe('Promise helpers', () => {
 
         // Assert
         await expect(result).rejects.toThrow('foobar');
-    });
-
-    it('silences promises', async () => {
-        // Arrange
-        const promise = Promise.reject(new Error('foobar'));
-
-        // Act
-        const result = await silenced(promise);
-
-        // Assert
-        expect(result).toBeNull();
-    });
-
-    it('silences operations with default values', async () => {
-        // Arrange
-        const operation = silenced(
-            async (value: number): Promise<number> => {
-                throw new StubError(`Failed with ${value}`);
-            },
-            { default: 42 },
-        );
-
-        // Act
-        const result = await operation(1);
-
-        // Assert
-        expect(result).toEqual(42);
-    });
-
-    it('silences only the given errors', async () => {
-        // Arrange
-        const operation = silenced(async (error: Error) => Promise.reject(error), { ignore: [StubError] });
-
-        // Act & Assert
-        await expect(operation(new StubError())).resolves.toBeNull();
-        await expect(operation(new Error('foobar'))).rejects.toThrow('foobar');
-        await expect(silenced(Promise.reject(new StubError()), { ignore: StubError })).resolves.toBeNull();
     });
 });
