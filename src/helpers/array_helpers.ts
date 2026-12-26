@@ -257,21 +257,22 @@ export function arraySwap(items: unknown[], firstIndex: number, secondIndex: num
     [items[firstIndex], items[secondIndex]] = [items[secondIndex], items[firstIndex]];
 }
 
-export function arrayUnique<T>(items: T[], extractKey?: (item: T) => string): T[] {
-    return extractKey
-        ? Object.values(
-              items.reduce(
-                  (unique, item) => {
-                      const key = extractKey(item);
+export function arrayUnique<T>(items: T[], extractKey?: (item: T) => unknown): T[] {
+    const seenKeys = new Set<unknown>();
+    const seenTimestamps = new Set<unknown>();
 
-                      unique[key] = unique[key] ?? item;
+    return items.filter((item) => {
+        const key = extractKey ? extractKey(item) : item;
+        const [seen, value] = key instanceof Date ? [seenTimestamps, key.getTime()] : [seenKeys, key];
 
-                      return unique;
-                  },
-                  {} as Record<string, T>,
-              ),
-          )
-        : [...new Set(items)];
+        if (seen.has(value)) {
+            return false;
+        }
+
+        seen.add(value);
+
+        return true;
+    });
 }
 
 export function arrayFind<T, K extends keyof T>(items: T[], filter: string, value?: T[K]): T | undefined {

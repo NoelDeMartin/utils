@@ -88,6 +88,25 @@ describe('Array helpers', () => {
         expect(arrayUnique([4, 1, 2, 1, 3, 4, 2], (n) => toString(n % 2))).toEqual([4, 1]);
     });
 
+    it('gets unique dates', () => {
+        const dates = [new Date(2000), new Date(1000), new Date(2000)];
+
+        expect(arrayUnique(dates)).toEqual([new Date(2000), new Date(1000)]);
+        expect(arrayUnique([1000, new Date(1000), 1000, new Date(1000)])).toEqual([1000, new Date(1000)]);
+    });
+
+    it('gets unique items using date keys', () => {
+        const first = { id: 1, date: new Date(1000) };
+        const second = { id: 2, date: new Date(2000) };
+        const third = { id: 3, date: new Date(1000) };
+
+        expect(arrayUnique([first, second, third], (item) => item.date)).toEqual([first, second]);
+    });
+
+    it('preserves order getting unique items with numeric keys', () => {
+        expect(arrayUnique(['10', '2', '10'], (item) => item)).toEqual(['10', '2']);
+    });
+
     it('sorts items', () => {
         expect(arraySorted([1, 3, 2])).toEqual([1, 2, 3]);
         expect(arraySorted([1, 3, 2], 'asc')).toEqual([1, 2, 3]);

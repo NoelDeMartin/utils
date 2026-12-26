@@ -63,7 +63,7 @@ export type FluentArrayHelpers<T> = {
     replace(items: T[], original: T, replacement: T): boolean;
     shuffled(items: T[]): T[];
     sorted(items: T[]): T[];
-    unique(items: T[], extractKey?: (item: T) => string): T[];
+    unique(items: T[], extractKey?: (item: T) => unknown): T[];
     where(items: T[], filter: string, value?: unknown): T[];
     without(items: T[], exclude: T[]): T[];
     withoutIndexes(items: T[], indexes: number[]): T[];
